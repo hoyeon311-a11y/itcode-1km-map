@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>IT:CODE 1km 지도</title>
-<meta name="description" content="대전 중구 원도심에서 지금의 체력, 필요한 것, 남은 시간, 예산을 먼저 고르면 현재 위치나 거점에서 500m, 1km 안의 맞는 장소를 보여 주는 휴대폰용 웹 지도 시범판. 쉴 곳, 무료 놀거리, 예술과 문화, 가게와 혜택을 같은 비중으로 표시하고 거점 QR과 가상 수치로 만든 공간진단리포트 예시를 함께 담았다.">
+<meta name="description" content="대전 중구 원도심에서 지금의 체력, 필요한 것, 남은 시간, 예산을 먼저 고르면 역이나 거점에서 걸어서 5분, 10분, 15분 안의 맞는 장소를 보여 주는 휴대폰용 웹 지도 시범판. 쉴 곳, 무료 놀거리, 예술과 문화, 가게와 혜택을 같은 비중으로 표시하고 거점 QR과 가상 수치로 만든 공간진단리포트 예시를 함께 담았다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <style>
@@ -144,6 +144,8 @@ dt{color:var(--sub)}dd{margin:0;font-weight:600}
 .pr .br{padding:5px 0;font-size:14px}.br.hi{font-weight:800}.br:not(.hi).dim i{opacity:.4}
 .kp.lt{margin:0 0 14px}.kp.lt div{border-color:var(--line);color:var(--sub)}.kp.lt b{color:var(--ink)}
 #l4 .br{grid-template-columns:minmax(0,9.5em) 1fr 3em}#l4 .br span:first-child{overflow-wrap:anywhere}
+#who{margin-top:24px}#bar #rad{flex:none;width:auto;height:50px;border:0;border-radius:12px;box-shadow:var(--sh);background-color:var(--navy);color:#fff;font-weight:700;padding:0 30px 0 14px;background-position:right 11px center}
+.wh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wh select{border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;background-color:var(--soft);font-weight:600;width:100%;min-width:0;padding:0 24px 0 11px;font-size:15px;height:48px;text-overflow:ellipsis;background-position:right 8px center}
 .ck{display:flex;gap:12px;align-items:flex-start;margin:18px 0 6px;min-height:44px;cursor:pointer}.ck input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--navy);flex:none}.ck b{display:block;font-size:15px}.ck small{display:block;font-size:14px;color:var(--sub);line-height:1.45}
 @media(min-width:700px){.pr{grid-template-columns:1.250fr 1fr;gap:28px}}
 .key{font-size:14px;color:var(--sub);margin:0 0 4px}
@@ -162,24 +164,25 @@ dt{color:var(--sub)}dd{margin:0;font-weight:600}
  <fieldset id="q-need"><legend>지금 필요한 것 <small>여러 개 선택 가능</small></legend><div class="op o2"></div></fieldset>
  <fieldset id="q-min"><legend>남은 시간</legend><div class="op o4"></div></fieldset>
  <fieldset id="q-won"><legend>예산</legend><div class="op o3"></div></fieldset>
- <label class="lb" for="from0">기준 위치</label><select id="from0"></select>
+ <label class="lb" for="from0">출발점</label><select id="from0"></select>
+ <fieldset id="who"><legend>방문객 정보 <small>선택 사항, 추천 결과와 무관</small></legend><div class="wh"></div></fieldset>
  <label class="ck"><input type="checkbox" id="rec" checked><span><b>이용 기록 남기기</b><small id="recn"></small></span></label>
  <button type="button" class="tx" id="skip">선택 없이 지도 보기</button>
 </form></div><div class="end"><button class="go" id="go" form="form">맞는 장소 보기</button></div></section>
 <section id="map" hidden>
  <div id="stage"><canvas></canvas><div id="pins"></div>
-  <div id="bar"><div class="row"><select id="from" aria-label="기준 위치"></select><button id="gps" aria-label="내 위치로 보기"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.500"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
-  <div class="row flt"><button id="rad" aria-label="반경 바꾸기"></button><button id="open" aria-pressed="false">지금 열림</button><select id="won" aria-label="예산"><option value="">예산</option><option value="0">무료</option><option value="10000">1만 원 이하</option></select><select id="min" aria-label="남은 시간"><option value="">남은 시간</option><option value="30">30분</option><option value="60">1시간</option><option value="120">2시간</option></select></div>
+  <div id="bar"><div class="row"><select id="from" aria-label="출발점"></select><select id="rad" class="act" aria-label="걷는 시간"><option value="5">도보 5분</option><option value="10">도보 10분</option><option value="15">도보 15분</option></select><button id="gps" aria-label="내 위치로 보기"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.500"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
+  <div class="row flt"><button id="open" aria-pressed="false">지금 열림</button><select id="won" aria-label="예산"><option value="">예산</option><option value="0">무료</option><option value="10000">1만 원 이하</option></select><select id="min" aria-label="남은 시간"><option value="">남은 시간</option><option value="30">30분</option><option value="60">1시간</option><option value="120">2시간</option></select></div>
   <div id="msg" role="status" hidden></div></div>
   <div class="ctl"><button id="zi" aria-label="확대">+</button><button id="zo" aria-label="축소">−</button></div><div id="attr">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자</div></div>
  <div id="sheet"><button id="grab" aria-label="목록 넓히기" aria-expanded="false"></button><div id="cats"></div>
   <div id="body"><div id="me" hidden><span></span><button class="b" id="again">다시 선택</button></div><p id="sum" aria-live="polite"></p><p id="hid"></p>
   <div id="deal"><h2>혜택 게시 예시</h2><b>화요일 14~17시, 음료 주문 시 구움과자 제공</b><p>실제 제휴가 아닌 화면 예시입니다.</p></div>
-  <ul id="list"></ul></div></div>
+  <ul id="list"></ul><p class="src">걷는 시간은 길을 따라 시속 4km로 계산한 값입니다. 신호 대기와 지하상가 통로는 반영하지 않았으며, 실제와 다를 수 있습니다.</p></div></div>
 </section>
 <section id="qr" class="page" hidden><div class="top"><div class="in"><h2>찍으면 바로 열리는 지도</h2><p class="lead">앱 설치 없이 휴대폰 카메라로 접속합니다.</p></div></div><div class="in">
  <div id="main-qr"><div></div><p class="lead" style="margin:0"><strong style="color:var(--ink)">지도 접속 QR</strong>첫 화면에서 내 상태를 고르면 맞는 장소가 나옵니다.</p></div>
- <h3>거점 안내 QR 5곳</h3><p class="lead">찍은 거점이 기준 위치로 설정됩니다. 설치 협의 전인 후보 위치입니다.</p><div id="qrs"></div><p class="lead" id="qrn" style="margin-top:22px"></p></div></section>
+ <h3>거점 안내 QR <span id="qn"></span>곳</h3><p class="lead">찍은 거점이 출발점으로 설정됩니다. 설치 협의 전인 후보 위치입니다.</p><div id="qrs"></div><p class="lead" id="qrn" style="margin-top:22px"></p></div></section>
 <section id="report" class="page" hidden><div class="top"><div class="in">
  <p class="warn">구성 예시, 아래 수치는 가상</p>
  <h2>쉼터는 성심당 앞부터, 안내는 예술 공간부터 보강이 필요합니다</h2><p class="lead">골목 공간진단리포트, 중구 원도심, 1개월 운영을 가정한 예시</p>
@@ -191,7 +194,7 @@ dt{color:var(--sub)}dd{margin:0;font-weight:600}
  <p class="src">지도: OpenStreetMap 기여자(ODbL), Overture Maps 2026.12.16 배포본, 건물 일부 <a href="https://doi.org/10.5281/zenodo.8174931">Zenodo 8174931</a></p>
 </div></section>
 </main>
-<script src="config.js"></script><script src="geo.js"></script><script src="places.js"></script><script src="qrcode.js"></script>
+<script src="config.js"></script><script src="geo.js"></script><script src="walk.js"></script><script src="places.js"></script><script src="qrcode.js"></script>
 <script>
 {
 // QR이 가리킬 주소. 다른 곳에 올리면 그 주소를 자동으로 사용합니다.
@@ -203,7 +206,7 @@ const ico=c=>`<svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1
 const xy=o=>[(o.x-G.x0)*G.kx,(G.y1-o.y)*G.ky];
 PLACES.forEach(p=>[p.X,p.Y]=xy(p));
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let st={at:'sungsimdang',pt:null,cats:[...CK],won:'',min:'',open:false,r:1000,sel:null,view:'state',bat:'',on:false,wide:false};
+let st={at:'jungangno',pt:null,cats:[...CK],won:'',min:'',open:false,t:15,sel:null,view:'state',bat:'',on:false,wide:false};
 let note=()=>{},visit=mem.get('itcode.visit',{}),V={x:0,y:0,s:.2},picking=false,shown=[];
 
 // 운영 상태(한국 시각 기준)
@@ -220,12 +223,33 @@ function status(p){
 }
 const won=p=>p.won===0?'무료':p.won?p.won.toLocaleString()+'원부터':'가격 미확인';
 const here=()=>st.pt||xy(ANCHORS.find(a=>a.id==st.at));
-const walk=m=>Math.max(1,Math.round(m*1.3/67));
+const walk=m=>Math.max(1,Math.ceil(m/67));
+// 걷는 길 연결망에서 출발점부터 모든 마디까지의 최단 거리(m)
+const NX=WALK.n,NE=WALK.e,NM=NX.length/2,adj=Array.from({length:NM},()=>[]);
+for(let i=0;i<NE.length;i+=2){const a=NE[i],b=NE[i+1],l=Math.hypot(NX[2*a]-NX[2*b],NX[2*a+1]-NX[2*b+1]);adj[a].push(b,l);adj[b].push(a,l)}
+const snap=(x,y)=>{let B=1e9,r;for(let i=0;i<NE.length;i+=2){const a=NE[i],b=NE[i+1],ax=NX[2*a],ay=NX[2*a+1],dx=NX[2*b]-ax,dy=NX[2*b+1]-ay,L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/L)),X=ax+t*dx,Y=ay+t*dy,d=Math.hypot(X-x,Y-y);if(d<B){B=d;r={a,b,l:Math.sqrt(L)*t,k:Math.sqrt(L)*(1-t),d,X,Y}}}return r};
+PLACES.forEach(p=>p.s=snap(p.X,p.Y));
+let net={};
+function reach(){const[x,y]=here(),key=x+','+y;if(net.key==key)return net;const s=snap(x,y),D=new Float64Array(NM).fill(1e9),P=new Int32Array(NM).fill(-1),h=[];
+ const put=(d,u)=>{let i=h.push([d,u])-1;while(i){const j=i-1>>1;if(h[j][0]<=h[i][0])break;[h[i],h[j]]=[h[j],h[i]];i=j}};
+ const pop=()=>{const t=h[0],e=h.pop();if(h.length){h[0]=e;let i=0;for(;;){let c=2*i+1;if(c>=h.length)break;if(c+1<h.length&&h[c+1][0]<h[c][0])c++;if(h[i][0]<=h[c][0])break;[h[i],h[c]]=[h[c],h[i]];i=c}}return t};
+ const go=(u,d,f)=>{if(d<D[u]){D[u]=d;P[u]=f;put(d,u)}};go(s.a,s.d+s.l,-1);go(s.b,s.d+s.k,-1);
+ while(h.length){const[d,u]=pop();if(d>D[u])continue;for(let i=0;i<adj[u].length;i+=2)go(adj[u][i],d+adj[u][i+1],u)}
+ return net={key,s,D,P,area:{}}}
+const same=(s,q)=>s.a==q.a&&s.b==q.b;
+const dist=p=>{const{D,s}=reach(),q=p.s;return q.d+(same(s,q)?s.d+Math.abs(s.l-q.l):Math.min(D[q.a]+q.l,D[q.b]+q.k))};
+// 정한 시간 안에 걸어서 닿는 길과 그 범위
+function area(t){const n=reach();if(n.area[t])return n.area[t];const p=new Path2D(),L=t*67,{D,s}=n,[a,b]=here();let R=120,x0=a,x1=a,y0=b,y1=b;
+ const seg=(x,y,X,Y)=>{p.moveTo(x,y);p.lineTo(X,Y);R=Math.max(R,Math.hypot(X-a,Y-b));x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)};seg(a,b,s.X,s.Y);
+ for(const[u,l]of[[s.a,s.l],[s.b,s.k]]){const f=Math.min(1,Math.max(0,L-s.d)/(l||1));seg(s.X,s.Y,s.X+(NX[2*u]-s.X)*f,s.Y+(NX[2*u+1]-s.Y)*f)}
+ for(let i=0;i<NE.length;i+=2)for(const[u,v]of[[NE[i],NE[i+1]],[NE[i+1],NE[i]]])if(D[u]<L&&!(same(s,{a:NE[i],b:NE[i+1]}))){const x=NX[2*u],y=NX[2*u+1],X=NX[2*v],Y=NX[2*v+1],f=Math.min(1,(L-D[u])/(Math.hypot(X-x,Y-y)||1));seg(x,y,x+(X-x)*f,y+(Y-y)*f)}
+ return n.area[t]={p,R,box:[x0-50,y0-50,x1+50,y1+50]}}
+function way(p){const{D,P,s}=reach(),q=p.s,a=[[p.X,p.Y],[q.X,q.Y]];if(!same(s,q))for(let u=D[q.a]+q.l<D[q.b]+q.k?q.a:q.b;u>=0;u=P[u])a.push([NX[2*u],NX[2*u+1]]);a.push([s.X,s.Y],here());return a}
 // 상태 선택: 배터리는 반경과 표시 순서를, 나머지는 분류와 조건을 정함
 const BAT={low:['거의 없음',20,'쉴 곳 먼저'],mid:['절반 정도',55,'가까운 순'],high:['충분함',100,'볼거리 먼저']};
 const NEED={rest:'앉아서 쉬기',free:'무료로 즐기기',art:'전시와 공연',shop:'가게 둘러보기'},MIN={30:'30분',60:'1시간',120:'2시간','':'상관없음'},WON={0:'무료',10000:'1만 원 이하','':'상관없음'};
 const lead={low:['rest'],high:['free','art']};
-const near=()=>{const[a,b]=here();return PLACES.map(p=>({p,m:Math.hypot(p.X-a,p.Y-b)})).filter(o=>o.m<=st.r).sort((a,b)=>rank(a.p)-rank(b.p)||a.m-b.m)};
+const near=()=>{return PLACES.map(p=>({p,m:dist(p)})).filter(o=>walk(o.m)<=st.t).sort((a,b)=>rank(a.p)-rank(b.p)||a.m-b.m)};
 const rank=p=>st.on&&lead[st.bat]?+!p.c.some(c=>lead[st.bat].includes(c)&&st.cats.includes(c)):0;
 
 function calc(){
@@ -238,9 +262,9 @@ function calc(){
   return true});
  shown=pool.filter(({p})=>p.c.some(c=>st.cats.includes(c)));
  $('cats').innerHTML=CK.map(c=>`<button data-c="${c}" style="--k:${K[c]}" aria-pressed="${st.cats.includes(c)}">${CATS[c].n}<b>${pool.filter(o=>o.p.c.includes(c)).length}</b></button>`).join('');
- $('sum').textContent=shown.length?`반경 ${st.r==1000?'1km':'500m'} 안 ${shown.length}곳, ${st.on&&st.bat?BAT[st.bat][2]:'가까운 순'}`:'조건에 맞는 곳이 없습니다. 반경이나 조건을 넓혀 주십시오.';
+ $('sum').textContent=shown.length?`걸어서 ${st.t}분 안 ${shown.length}곳, ${st.on&&st.bat?BAT[st.bat][2]:'가까운 순'}`:'조건에 맞는 곳이 없습니다. 걷는 시간이나 조건을 넓혀 주십시오.';
  $('me').hidden=!st.on;$('me').firstElementChild.textContent='내 상태: '+([st.bat&&'배터리 '+BAT[st.bat][0],st.cats.length<4&&st.cats.map(c=>CATS[c].n).join(', '),st.min&&MIN[st.min],st.won!==''&&WON[st.won]].filter(Boolean).join(', ')||'조건 없음');
- $('hid').textContent=(st.on&&st.wide&&shown.length?'500m 안에 맞는 곳이 없어 1km로 넓혔습니다. ':'')+(unknown?`가격이나 운영 시간을 확인하지 못한 ${unknown}곳은 제외했습니다.`:'');
+ $('hid').textContent=(st.on&&st.wide&&shown.length?`걸어서 ${st.wide}분 안에 맞는 곳이 없어 ${st.t}분으로 넓혔습니다. `:'')+(unknown?`가격이나 운영 시간을 확인하지 못한 ${unknown}곳은 제외했습니다.`:'');
 }
 const cat=p=>p.c.find(c=>st.cats.includes(c))||p.c[0];
 function list(){
@@ -264,12 +288,14 @@ function draw(){raf=0;if(!W)return;const d=devicePixelRatio||1,s=V.s;
  cx.setTransform(d,0,0,d,0,0);cx.fillStyle='#eef1f5';cx.fillRect(0,0,W,H);
  cx.setTransform(d*s,0,0,d*s,d*(W/2-V.x*s),d*(H/2-V.y*s));cx.lineCap=cx.lineJoin='round';
  cx.fillStyle='#cde8cf';cx.fill(park);cx.fillStyle='#a9d3f2';cx.fill(wa,'evenodd');cx.strokeStyle='#a9d3f2';cx.lineWidth=6;cx.stroke(wl);
- if(s>.28){cx.fillStyle='#dde2ea';cx.fill(bld)}
+ const ar=area(st.t);cx.strokeStyle='#8fa9df';cx.lineWidth=70+5/s;cx.stroke(ar.p);cx.strokeStyle='#dbe6fd';cx.lineWidth=70;cx.stroke(ar.p);
+ if(s>.28){cx.fillStyle='#c9d1de99';cx.fill(bld)}
  cx.strokeStyle='#9aa0aa';cx.lineWidth=Math.max(2,1/s);if(rd[7])cx.stroke(rd[7]);
  for(const c of[6,4,5,3,2,1])if(rd[c]&&(c!=6||s>.5)){const w=Math.max(RW[c],(c<4?2.600:1)/s);if(c<4){cx.strokeStyle='#c6cedb';cx.lineWidth=w+2/s;cx.stroke(rd[c])}cx.strokeStyle='#fff';cx.lineWidth=w;cx.stroke(rd[c])}
+ cx.strokeStyle='#5f86dd';cx.lineWidth=Math.max(3,2.500/s);cx.stroke(ar.p);
+ const sp=PLACES.find(p=>p.id==st.sel);if(sp){cx.beginPath();way(sp).forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.strokeStyle='#fff';cx.lineWidth=9/s;cx.stroke();cx.strokeStyle='#0f1c33';cx.lineWidth=5/s;cx.stroke()}
  cx.setTransform(d,0,0,d,0,0);
- const[a,b]=here();cx.beginPath();cx.rect(0,0,W,H);cx.moveTo(X(a)+st.r*s,Y(b));cx.arc(X(a),Y(b),st.r*s,0,2*Math.PI);cx.fillStyle='#0f1c3324';cx.fill('evenodd');
- cx.beginPath();cx.arc(X(a),Y(b),st.r*s,0,7);cx.strokeStyle='#0f1c33';cx.lineWidth=2.500;cx.stroke();
+ const[a,b]=here();
  // 길 이름
  const used=[],names={};cx.textAlign='center';cx.textBaseline='middle';cx.font='600 12px Pretendard,sans-serif';cx.lineWidth=3;
  for(const l of lb){if(l.c>3&&s<.9)break;const x=X(l.x),y=Y(l.y);if(x<20||y<10||x>W-20||y>H-10)continue;const w=cx.measureText(l.n).width;if(l.c>3&&w>l.l*s*1.3)continue;
@@ -291,40 +317,46 @@ function place(){const big=[],box=[],[ha,hb]=here();
 }
 const paint=()=>{raf||=requestAnimationFrame(draw)};
 function pins(){$('pins').innerHTML=shown.map(({p})=>`<button class="pin${p.id==st.sel?' on':''}" data-p="${p.id}" style="--k:${K[cat(p)]}" aria-label="${esc(p.n)}">${ico(cat(p))}<span>${esc(p.n)}</span></button>`).join('')}
-function fit(){const[a,b]=here(),t=116,f=16,s=Math.min(W-16,H-t-f)/(st.r*2.040);V={x:a,y:b-(t-f)/2/s,s}}
-function render(refit){calc();if(!shown.some(o=>o.p.id==st.sel))st.sel=null;list();pins();$('rad').textContent=st.r==1000?'1km':'500m';for(const i of['won','min'])$(i).classList.toggle('act',!!$(i).value);$('from').value=st.pt?'pt':st.at;if(refit)fit();paint()}
+function fit(){const[x0,y0,x1,y1]=area(st.t).box,t=122,f=24,s=Math.min(2.500,(W-24)/(x1-x0),(H-t-f)/(y1-y0));V={x:(x0+x1)/2,y:(y0+y1)/2-(t-f)/2/s,s}}
+function render(refit){calc();if(!shown.some(o=>o.p.id==st.sel))st.sel=null;list();pins();$('rad').value=st.t;for(const i of['won','min'])$(i).classList.toggle('act',!!$(i).value);$('from').value=st.pt?'pt':st.at;if(refit)fit();paint()}
 let tm=0;const say=t=>{$('msg').textContent=t;$('msg').hidden=!t;clearTimeout(tm);if(t&&!picking)tm=setTimeout(()=>$('msg').hidden=true,7000)};
 function pick(id,scroll){st.sel=st.sel==id&&!scroll?null:id;if(st.sel){const p=PLACES.find(p=>p.id==id);note('장소 조회',p.n);if(X(p.X)<20||X(p.X)>W-20||Y(p.Y)<124||Y(p.Y)>H-40){V.x=p.X;V.y=p.Y-40/V.s}}list();pins();paint();if(scroll)$(id)?.scrollIntoView({block:'start'})}
 
-$('from').innerHTML=ANCHORS.map(a=>`<option value="${a.id}">${a.n}</option>`).join('')+'<option value="pick">지도에서 직접 선택</option><option value="pt" hidden>선택한 위치</option>';
+const AO=[['역에서 출발',1],['거점에서 출발',0]].map(([n,k])=>`<optgroup label="${n}">${ANCHORS.filter(a=>!!a.st==!!k).map(a=>`<option value="${a.id}">${a.n}</option>`).join('')}</optgroup>`).join('');
+$('from').innerHTML=AO+'<option value="pick">지도에서 직접 선택</option><option value="pt" hidden>선택한 위치</option>';
 const OPT={bat:Object.keys(BAT),need:CK,min:['30','60','120',''],won:['0','10000','']};let pk={bat:'',need:[],min:'',won:''};
 function form(){for(const q in OPT)$('q-'+q).querySelector('.op').innerHTML=OPT[q].map(v=>{const on=q=='need'?pk.need.includes(v):pk[q]===v;return`<button type="button" id="o-${q}-${v||'any'}" data-q="${q}" data-o="${v}" aria-pressed="${on}"${q=='need'?` style="--k:${K[v]}"`:''}>${q=='need'?`<span class="ic" style="--k:${K[v]}">${ico(v)}</span>`:''}${q=='bat'?`<span class="cell"><i style="width:${BAT[v][1]}%"></i></span>${BAT[v][0]}`:q=='need'?NEED[v]:q=='min'?MIN[v]:WON[v]}</button>`}).join('');$('from0').value=st.pt?'pt':st.at;hero()}
-$('from0').innerHTML=ANCHORS.map(a=>`<option value="${a.id}">${a.n}</option>`).join('')+'<option value="pt" hidden>선택한 위치</option>';
+$('from0').innerHTML=AO+'<option value="pt" hidden>선택한 위치</option>';
 $('from0').onchange=e=>{st.at=e.target.value;st.pt=null;hero()};
+// 방문객 정보: 고른 사람만 기록에 붙이고, 휴대폰에는 저장하지 않음
+const WHO={age:['연령대',['10대 이하','20대','30대','40대','50대','60대 이상']],why:['방문 이유',['식사와 카페','쇼핑','전시와 공연','산책과 관광','약속과 모임','업무와 학업','기타']],home:['사는 곳',['대전','대전 외 지역']]},who={};
+document.querySelector('.wh').innerHTML=Object.entries(WHO).map(([k,[n,o]])=>`<select id="w-${k}" data-w="${k}" aria-label="${n}"><option value="">${n}</option>${o.map(v=>`<option>${v}</option>`).join('')}</select>`).join('');
+document.querySelector('.wh').onchange=e=>who[e.target.dataset.w]=e.target.value;
 // 첫 화면: 고른 조건에 맞는 장소를 실제 지도 위에 미리 표시
 const hc=document.querySelector('#hero canvas'),hx=hc.getContext('2d');
-const want=o=>({...o,on:true,bat:pk.bat,cats:pk.need.length?[...pk.need]:[...CK],min:pk.min,won:pk.won,open:false,sel:null,wide:false,r:pk.bat=='low'?500:1000});
-function hero(){const w=hc.clientWidth,h=hc.clientHeight;if(!w)return;const keep=st;st=want(st);calc();if(!shown.length&&st.r==500){st.r=1000;calc()}const S=shown,R=st.r,[a,b]=here();st=keep;calc();
+const want=o=>({...o,on:true,bat:pk.bat,cats:pk.need.length?[...pk.need]:[...CK],min:pk.min,won:pk.won,open:false,sel:null,wide:false,t:{low:5,mid:10}[pk.bat]||15});
+const widen=()=>{const t=st.t;calc();while(!shown.length&&st.t<15){st.t+=5;calc()}return st.t>t?t:false};
+function hero(){const w=hc.clientWidth,h=hc.clientHeight;if(!w)return;const keep=st;st=want(st);widen();const S=shown,T=st.t,ar=area(T),R=ar.R,[a,b]=here();st=keep;calc();
  $('go').textContent=S.length?`맞는 장소 ${S.length}곳 보기`:'맞는 장소 없음, 지도에서 보기';
- $('pre').textContent=`${st.pt?'선택한 위치':ANCHORS.find(o=>o.id==st.at).n} ${R==1000?'1km':'500m'} 안, 맞는 장소 ${S.length}곳`;
+ $('pre').textContent=`${st.pt?'선택한 위치':ANCHORS.find(o=>o.id==st.at).n}에서 걸어서 ${T}분 안, 맞는 장소 ${S.length}곳`;
  const d=devicePixelRatio||1,s=h/(R*1.500),ox=w*.66,oy=h*.46;hc.width=w*d;hc.height=h*d;
- hx.setTransform(d*s,0,0,d*s,d*(ox-a*s),d*(oy-b*s));hx.lineCap=hx.lineJoin='round';hx.fillStyle='#16284a';hx.fill(bld);hx.fillStyle='#1d3f6e';hx.fill(wa,'evenodd');hx.strokeStyle='#1d3f6e';hx.lineWidth=8;hx.stroke(wl);
+ hx.setTransform(d*s,0,0,d*s,d*(ox-a*s),d*(oy-b*s));hx.lineCap=hx.lineJoin='round';hx.strokeStyle='#6f8fd0';hx.lineWidth=70+3/s;hx.stroke(ar.p);hx.strokeStyle='#1c3463';hx.lineWidth=70;hx.stroke(ar.p);hx.fillStyle='#ffffff0c';hx.fill(bld);hx.fillStyle='#1d3f6e';hx.fill(wa,'evenodd');hx.strokeStyle='#1d3f6e';hx.lineWidth=8;hx.stroke(wl);
  for(const c of[4,5,3,2,1])if(rd[c]){hx.strokeStyle=c<4?'#3f5681':'#263b62';hx.lineWidth=c<4?RW[c]:4;hx.stroke(rd[c])}
- hx.setTransform(d,0,0,d,0,0);hx.beginPath();hx.arc(ox,oy,R*s,0,7);hx.fillStyle='#ffffff14';hx.fill();hx.strokeStyle='#ffffff99';hx.lineWidth=1.500;hx.stroke();
+ hx.setTransform(d,0,0,d,0,0);hx.beginPath();hx.arc(ox,oy,6,0,7);hx.fillStyle='#fff';hx.fill();
  const g=hx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0f1c33cc');g.addColorStop(.3,'#0f1c3300');g.addColorStop(.5,'#0f1c3340');g.addColorStop(.72,'#0f1c33e6');g.addColorStop(1,'#0f1c33');
  for(const{p}of S){hx.beginPath();hx.arc(ox+(p.X-a)*s,oy+(p.Y-b)*s,6,0,7);hx.fillStyle={rest:'#1fbf9c',free:'#6d9bff',art:'#e27bcd',shop:'#ff9440'}[p.c.find(c=>!pk.need.length||pk.need.includes(c))];hx.fill();hx.lineWidth=2;hx.strokeStyle='#fff';hx.stroke()}
  hx.fillStyle=g;hx.fillRect(0,0,w,h)}
 const ho=new ResizeObserver(()=>hero());ho.observe(hc);
 $('state').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const{q,o}=b.dataset;if(q=='need')pk.need=pk.need.includes(o)?pk.need.filter(c=>c!=o):CK.filter(c=>c==o||pk.need.includes(c));else pk[q]=pk[q]===o&&q=='bat'?'':o;form();$(b.id).focus()};
 const sync=()=>{$('won').value=st.won;$('min').value=st.min;$('open').setAttribute('aria-pressed',st.open)};
-document.forms[0].onsubmit=e=>{e.preventDefault();Object.assign(st,want(st));calc();if(!shown.length&&st.r==500){st.r=1000;st.wide=true;calc()}note('상태 선택','',shown.length);sync();$('body').scrollTop=0;go('map');render(1)};
-$('skip').onclick=()=>{Object.assign(st,{on:false,bat:'',cats:[...CK],min:'',won:'',wide:false,r:1000});sync();go('map');render(1)};
+document.forms[0].onsubmit=e=>{e.preventDefault();Object.assign(st,want(st));st.wide=widen();note('상태 선택','',shown.length);sync();$('body').scrollTop=0;go('map');render(1)};
+$('skip').onclick=()=>{Object.assign(st,{on:false,bat:'',cats:[...CK],min:'',won:'',wide:false,t:15});sync();go('map');render(1)};
 $('again').onclick=()=>go('state');
-$('from').onchange=e=>{const v=e.target.value;if(v=='pick'){picking=true;say('지도에서 기준으로 삼을 곳을 눌러 주십시오.');return}picking=false;say('');st.at=v;st.pt=null;render(1)};
+$('from').onchange=e=>{const v=e.target.value;if(v=='pick'){picking=true;say('지도에서 출발점으로 삼을 곳을 눌러 주십시오.');return}picking=false;say('');st.at=v;st.pt=null;render(1)};
 $('gps').onclick=()=>{const no=t=>say(t+' 거점을 고르거나 지도에서 직접 선택해 주십시오.');
  if(!navigator.geolocation)return no('이 화면에서는 위치를 확인할 수 없습니다.');say('위치를 확인하고 있습니다.');
  navigator.geolocation.getCurrentPosition(r=>{const q=xy({x:r.coords.longitude,y:r.coords.latitude});if(q[0]<0||q[1]<0||q[0]>G.w||q[1]>G.h)return no('현재 위치가 중구 원도심 밖입니다.');say('');st.pt=q;render(1)},e=>no(e.code==1?'위치 사용이 허용되지 않았습니다.':'위치를 확인하지 못했습니다.'),{timeout:8000,enableHighAccuracy:true})};
-$('rad').onclick=()=>{st.r=st.r==1000?500:1000;st.wide=false;render(1)};
+$('rad').onchange=e=>{st.t=+e.target.value;st.wide=false;render(1)};
 $('won').onchange=e=>{st.won=e.target.value;render()};$('min').onchange=e=>{st.min=e.target.value;render()};
 $('open').onclick=e=>{st.open=!st.open;e.target.setAttribute('aria-pressed',st.open);render()};
 $('cats').onclick=e=>{const c=e.target.closest('button')?.dataset.c;if(!c)return;st.cats=st.cats.length==4?[c]:st.cats.includes(c)?st.cats.filter(k=>k!=c):[...st.cats,c];if(!st.cats.length)st.cats=[...CK];render();document.querySelector(`[data-c=${c}]`).focus()};
@@ -358,22 +390,23 @@ $('pairs').innerHTML=PAIR.map(p=>`<div class="pr"><div><h4>${p.f}</h4><p class="
 // 이용 기록: 이름, 연락처, 좌표, 이용자 번호는 만들지도 보내지도 않음
 const EP=/^https:\/\//.test(window.ITCODE_CONFIG?.endpoint||'')||/^http:\/\/localhost/.test(window.ITCODE_CONFIG?.endpoint||'')?ITCODE_CONFIG.endpoint:'';
 let log=mem.get('itcode.log',[]),wait=mem.get('itcode.wait',[]),sending=false;
-$('rec').checked=mem.get('itcode.rec',true);
-$('recn').textContent='선택한 상태와 조건, 거점, 장소, 날짜와 시간대만 기록합니다. 이름, 연락처, 정확한 위치는 기록하지 않습니다.'+(EP?'':' 지금은 이 휴대폰에만 저장됩니다.');
-$('rec').onchange=e=>{mem.set('itcode.rec',e.target.checked);if(!e.target.checked){wait=[];mem.set('itcode.wait',wait)}};
+$('rec').checked=mem.get('itcode.rec',true);$('who').hidden=!$('rec').checked;
+$('recn').textContent='선택한 상태와 조건, 방문객 정보, 출발점, 장소, 날짜와 시간대만 통계용으로 기록합니다. 이름, 연락처, 정확한 위치는 기록하지 않습니다.'+(EP?'':' 지금은 이 휴대폰에만 저장됩니다.');
+$('rec').onchange=e=>{mem.set('itcode.rec',e.target.checked);$('who').hidden=!e.target.checked;if(!e.target.checked){wait=[];mem.set('itcode.wait',wait)}};
 note=(kind,place,count)=>{if(!$('rec').checked)return;const d=new Date(Date.now()+324e5),S=st.on?st:{};
- const v={id:Math.random().toString(36).slice(2,12),kind,day:d.toISOString().slice(0,10),week:'일월화수목금토'[d.getUTCDay()],hour:d.getUTCHours(),bat:S.bat?BAT[S.bat][0]:'',need:S.on&&S.cats.length<4?S.cats.map(c=>NEED[c]).join(', '):'',min:S.min?MIN[S.min]:'',won:S.won?WON[S.won]:'',at:st.pt?'직접 선택':ANCHORS.find(a=>a.id==st.at).n,place:place||'',count};
+ const v={id:Math.random().toString(36).slice(2,12),kind,day:d.toISOString().slice(0,10),week:'일월화수목금토'[d.getUTCDay()],hour:d.getUTCHours(),bat:S.bat?BAT[S.bat][0]:'',need:S.on&&S.cats.length<4?S.cats.map(c=>NEED[c]).join(', '):'',min:S.min?MIN[S.min]:'',won:S.won?WON[S.won]:'',at:st.pt?'직접 선택':ANCHORS.find(a=>a.id==st.at).n,place:place||'',count,age:who.age||'',why:who.why||'',home:who.home||''};
  log=[...log,v].slice(-500);mem.set('itcode.log',log);if(EP){wait=[...wait,v].slice(-200);mem.set('itcode.wait',wait);send()}};
 async function send(){if(!EP||sending||!wait.length)return;sending=true;const part=wait.slice(0,40);let ok=false;
  try{const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({events:part}),keepalive:true});ok=(await r.json()).ok===true}catch{}
  sending=false;if(ok){const s=new Set(part.map(v=>v.id));wait=wait.filter(v=>!s.has(v.id));mem.set('itcode.wait',wait);send()}}
 addEventListener('online',send);send();
-const sumUp=a=>{const r={select:0,view:0,visit:0,none:0,bat:{},place:{}},add=(o,k,n)=>{if(k)o[k]=(o[k]||0)+n};for(const v of a){if(v.kind=='상태 선택'){r.select++;add(r.bat,v.bat,1);if(v.count===0)r.none++}else if(v.kind=='장소 조회')r.view++;else{const n=v.kind=='방문 인증'?1:-1;r.visit+=n;add(r.place,v.place,n)}}return r};
+const sumUp=a=>{const r={select:0,view:0,visit:0,none:0,bat:{},place:{},age:{},why:{},home:{}},add=(o,k,n)=>{if(k)o[k]=(o[k]||0)+n};for(const v of a){if(v.kind=='상태 선택'){r.select++;add(r.bat,v.bat,1);for(const k in WHO)add(r[k],v[k],1);if(v.count===0)r.none++}else if(v.kind=='장소 조회')r.view++;else{const n=v.kind=='방문 인증'?1:-1;r.visit+=n;add(r.place,v.place,n)}}return r};
 const num=v=>Number.isFinite(+v)?Math.max(0,+v):0;
 function live(r,all){$('lsrc').textContent=all?'구글 시트에 모인 전체 이용 기록입니다.':EP?'이 휴대폰의 기록입니다. 전체 기록을 불러오지 못했습니다.':'지금은 이 휴대폰의 기록만 표시합니다. 기록 저장소를 연결하면 전체 이용자의 합계가 표시됩니다.';
  $('l0').textContent=num(r.select);$('l1').textContent=num(r.view);$('l2').textContent=num(r.visit);$('l3').textContent=`맞는 장소가 없던 선택 ${num(r.none)}건`;
  const d=Object.values(BAT).map(([n])=>[n,num(r.bat?.[n])]),m=Math.max(1,...d.map(x=>x[1])),q=Object.entries(r.place||{}).map(([n,v])=>[n,num(v)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,5);
- $('l4').innerHTML=num(r.select)||q.length?'<p class="key">선택한 배터리 상태</p>'+bars(d,m,'건')+(q.length?'<p class="key" style="margin-top:14px">방문 인증이 많은 장소</p>'+bars(q,q[0][1],'건'):''):''}
+ $('l4').innerHTML=num(r.select)||q.length?'<p class="key">선택한 배터리 상태</p>'+bars(d,m,'건')+(q.length?'<p class="key" style="margin-top:14px">방문 인증이 많은 장소</p>'+bars(q,q[0][1],'건'):''):'';
+ for(const k in WHO){const o=WHO[k][1].map(n=>[n,num(r[k]?.[n])]).filter(x=>x[1]);if(o.length)$('l4').innerHTML+=`<p class="key" style="margin-top:14px">${WHO[k][0]}${all?'(5건 미만은 표시하지 않음)':''}</p>`+bars(o,Math.max(...o.map(x=>x[1])),'건')}}
 async function rep(){live(sumUp(log));if(EP)try{const r=await(await fetch(EP)).json();if(r.ok)live(r.report,1)}catch{}}
 if(EP)$('wipe').insertAdjacentHTML('afterend','<p class="key">이미 구글 시트에 전송된 기록은 개인을 구분하는 정보가 없어 따로 지울 수 없습니다.</p>');
 $('wipe').onclick=()=>{log=[];wait=[];visit={};for(const k of['log','wait'])mem.set('itcode.'+k,[]);mem.set('itcode.visit',{});list();rep()};
@@ -381,6 +414,7 @@ $('stat').textContent=`등록 ${PLACES.length}곳 가운데 운영 시간이 확
 $('pend').textContent='위치 좌표를 확인하지 못해 지도에 올리지 않은 곳: '+PENDING.join(', ');
 
 // QR
+$('qn').textContent=ANCHORS.length;
 const own=/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)?location.href.split('#')[0]:HOME;
 const code=t=>{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:16,scalable:true})};$('main-qr').firstElementChild.innerHTML=code(own);
 $('qrs').innerHTML=ANCHORS.map(a=>{return`<div>${code(own+'#'+a.id)}<strong>${a.n}</strong><button class="b" data-a="${a.id}">열어 보기</button></div>`}).join('');
