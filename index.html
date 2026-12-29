@@ -136,6 +136,7 @@ dt{color:var(--sub)}dd{margin:0;font-weight:600}
 .br i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--k,var(--navy))}
 .br i+i{margin-top:2px;opacity:.36}
 .br span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.sg{display:inline-flex;background:#ffffff1f;border-radius:12px;padding:4px;margin:0 0 18px}.sg button{border:0;background:none;color:#fff;height:44px;padding:0 22px;border-radius:9px;font-weight:700;font-size:16px}.sg button[aria-pressed=true]{background:#fff;color:var(--ink)}.top .sg{display:flex;width:max-content}
 .pr{border-top:2px solid var(--navy);padding:16px 0 26px;display:grid;gap:14px}
 .pr h4{font-size:18px;line-height:1.4;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
 .pr .do{background:var(--soft);border-radius:12px;padding:14px 16px;align-self:start}
@@ -184,11 +185,11 @@ dt{color:var(--sub)}dd{margin:0;font-weight:600}
  <div id="main-qr"><div></div><p class="lead" style="margin:0"><strong style="color:var(--ink)">지도 접속 QR</strong>첫 화면에서 내 상태를 고르면 맞는 장소가 나옵니다.</p></div>
  <h3>거점 안내 QR <span id="qn"></span>곳</h3><p class="lead">찍은 거점이 출발점으로 설정됩니다. 설치 협의 전인 후보 위치입니다.</p><div id="qrs"></div><p class="lead" id="qrn" style="margin-top:22px"></p></div></section>
 <section id="report" class="page" hidden><div class="top"><div class="in">
+ <div class="sg" role="group" aria-label="리포트 종류"><button data-r="shop">상인용</button><button data-r="gu">구청용</button></div>
  <p class="warn">구성 예시, 아래 수치는 가상</p>
- <h2>쉼터는 성심당 앞부터, 안내는 예술 공간부터 보강이 필요합니다</h2><p class="lead">골목 공간진단리포트, 중구 원도심, 1개월 운영을 가정한 예시</p>
- <div class="kp"><div><b>420</b>상태 선택(건)</div><div><b>186</b>방문 인증(건)</div><div><b>72</b>혜택 사용(건)</div></div></div></div><div class="in">
- <h3>발견한 점과 구청이 할 일</h3><div id="pairs"></div>
- <h3>해석 범위</h3><p class="lead">IT:CODE를 이용한 사람의 기록이며, 원도심 방문객 전체를 대표하지 않습니다. 방문 인증은 이용자가 스스로 남긴 기록이고, 매출은 확인할 수 없습니다. 구청이 할 일은 팀의 제안이며 구청과 협의한 내용이 아닙니다.</p>
+ <h2 id="rh"></h2><p class="lead" id="rl"></p><div class="kp" id="rk"></div></div></div><div class="in">
+ <h3 id="rt"></h3><div id="pairs"></div>
+ <h3>해석 범위</h3><p class="lead" id="rs"></p>
  <div id="live"><h3>실제 이용 기록</h3><p class="lead" id="lsrc"></p><div class="kp lt"><div><b id="l0">0</b>상태 선택(건)</div><div><b id="l1">0</b>장소 조회(건)</div><div><b id="l2">0</b>방문 인증(건)</div></div><p id="l3"></p><div id="l4"></div><button class="b" id="wipe">이 휴대폰의 기록 지우기</button></div>
  <h3>장소 자료의 상태</h3><p id="stat"></p><p class="lead" id="pend"></p>
  <p class="src">지도: OpenStreetMap 기여자(ODbL), Overture Maps 2026.12.16 배포본, 건물 일부 <a href="https://doi.org/10.5281/zenodo.8174931">Zenodo 8174931</a></p>
@@ -385,7 +386,20 @@ const PAIR=[
  {f:'맞는 장소가 없던 선택은 전시와 공연에서 가장 많았습니다',k:'맞는 장소가 없던 46건이 찾은 것',u:'건',m:21,hi:[0],d:[['전시와 공연',21],['앉아서 쉬기',14],['무료 즐길 거리',8],['가게',3]],t:['짧게 볼 수 있는 무료 전시와 공연 확충','빈 공간의 문화 활용 검토']}
 ];
 const bars=(d,m,u,hi)=>d.map(([n,v,x],i)=>`<div class="br dim${hi?.includes(i)?' hi':''}" title="${esc(n)} ${v}${u}"><span>${esc(n)}</span><span><i style="width:${v/m*100}%"></i></span><span>${v}${u}${x?`<br><small>${x}</small>`:''}</span></div>`).join('');
-$('pairs').innerHTML=PAIR.map(p=>`<div class="pr"><div><h4>${p.f}</h4><p class="key">${p.k}</p>${bars(p.d,p.m,p.u,p.hi)}</div><div class="do"><b>구청이 할 일</b><ul>${p.t.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>`).join('');
+// 상인용 예시(가상의 가게 A, 모든 수치는 가상)
+const SHOP=[
+ {f:'14~16시에 찾아보는 손님이 가장 많았습니다',k:'시간대별 조회 64건',u:'건',m:22,hi:[2],d:[['10~12시',7],['12~14시',14],['14~16시',22],['16~18시',13],['18~20시',8]],t:['14~16시에 맞춰 혜택 게시']},
+ {f:'조회한 손님의 45%는 배터리가 거의 없었습니다',k:'조회 64건의 배터리 상태',u:'건',m:29,hi:[0],d:[['거의 없음',29],['절반 정도',22],['충분함',13]],t:['앉아 쉴 수 있는 자리 안내','좌석 사진을 먼저 표시']},
+ {f:'조회 64건 가운데 43건은 방문 인증이 없었습니다',k:'조회, 방문 인증, 혜택 사용',u:'건',m:64,hi:[1],d:[['조회',64],['방문 인증',21,'33%'],['혜택 사용',18,'28%']],t:['골목 입구 안내 점검','영업 시간 표시 점검']},
+ {f:'방문 이유는 식사와 카페가 가장 많았습니다',k:'방문 이유를 답한 38건',u:'건',m:17,hi:[0],d:[['식사와 카페',17],['산책과 관광',10],['약속과 모임',6],['그 밖의 이유',5]],t:['대표 메뉴와 가격을 먼저 표시']}
+];
+const RP={
+ shop:{h:'14~16시 손님에게 쉴 자리와 혜택을 먼저 안내할 필요가 있습니다',l:'상인용 공간진단리포트, 가상의 가게 A, 1개월 운영을 가정한 예시',k:[[64,'조회(건)'],[21,'방문 인증(건)'],[18,'혜택 사용(건)']],t:'발견한 점과 가게가 할 일',b:'가게가 할 일',p:SHOP,s:'실제 가게의 자료가 아닙니다. IT:CODE를 이용한 사람의 기록만 담으므로 전체 손님을 대표하지 않으며, 매출은 확인할 수 없습니다. 방문 인증은 이용자가 스스로 남긴 기록입니다. 인증하지 않은 방문은 집계되지 않습니다.'},
+ gu:{h:'쉼터는 성심당 앞부터, 안내는 예술 공간부터 보강이 필요합니다',l:'구청용 공간진단리포트, 중구 원도심, 1개월 운영을 가정한 예시',k:[[420,'상태 선택(건)'],[186,'방문 인증(건)'],[72,'혜택 사용(건)']],t:'발견한 점과 구청이 할 일',b:'구청이 할 일',p:PAIR,s:'IT:CODE를 이용한 사람의 기록이며, 원도심 방문객 전체를 대표하지 않습니다. 방문 인증은 이용자가 스스로 남긴 기록이고, 매출은 확인할 수 없습니다. 구청이 할 일은 팀의 제안이며 구청과 협의한 내용이 아닙니다.'}};
+function paper(k){const o=RP[k];$('rh').textContent=o.h;$('rl').textContent=o.l;$('rt').textContent=o.t;$('rs').textContent=o.s;$('rk').innerHTML=o.k.map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join('');
+ $('pairs').innerHTML=o.p.map(p=>`<div class="pr"><div><h4>${p.f}</h4><p class="key">${p.k}</p>${bars(p.d,p.m,p.u,p.hi)}</div><div class="do"><b>${o.b}</b><ul>${p.t.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>`).join('');
+ document.querySelectorAll('.sg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==k))}
+document.querySelector('.sg').onclick=e=>{const k=e.target.dataset.r;if(k)paper(k)};paper('shop');
 
 // 이용 기록: 이름, 연락처, 좌표, 이용자 번호는 만들지도 보내지도 않음
 const EP=/^https:\/\//.test(window.ITCODE_CONFIG?.endpoint||'')||/^http:\/\/localhost/.test(window.ITCODE_CONFIG?.endpoint||'')?ITCODE_CONFIG.endpoint:'';
@@ -422,7 +436,7 @@ $('qrn').textContent='접속 주소: '+own;
 $('qrs').onclick=e=>{const a=e.target.dataset.a;if(a)go(a)};
 
 function show(v){st.view=v;for(const i of['state','map','qr','report']){$(i).hidden=i!=v;$('n-'+i).setAttribute('aria-current',i==v)}if(v=='report')rep();if(v=='state')form();if(v=='map'&&!shown.length)render()}
-function route(){const h=location.hash.slice(1);if(ANCHORS.some(a=>a.id==h)){st.at=h;st.pt=null;say('');render(1);show('state')}else if(['state','qr','report','map'].includes(h))show(h)}
+function route(){const h=location.hash.slice(1);if(ANCHORS.some(a=>a.id==h)){st.at=h;st.pt=null;say('');render(1);show('state')}else if(['shop','gu'].includes(h.slice(7))&&h.startsWith('report-')){paper(h.slice(7));show('report')}else if(['state','qr','report','map'].includes(h))show(h)}
 function go(h){if(location.hash=='#'+h)route();else location.hash=h}
 for(const i of['state','map','qr','report'])$('n-'+i).onclick=()=>go(i);
 addEventListener('hashchange',route);
