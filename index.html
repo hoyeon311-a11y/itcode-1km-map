@@ -42,10 +42,7 @@ legend small{font-weight:500;font-size:14px;color:var(--sub);margin-left:5px}
 .op{display:grid;gap:8px}.o2{grid-template-columns:repeat(2,minmax(0,1fr))}.o3{grid-template-columns:repeat(3,minmax(0,1fr))}.o4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .op button{min-height:50px;border:0;border-radius:12px;background:var(--soft);font-size:15px;font-weight:600;padding:6px 4px;line-height:1.3;box-shadow:inset 0 0 0 1px var(--line)}
 .op button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:none}
-#q-bat button{padding:16px 4px 12px}
-.cell{display:block;width:46px;height:22px;border:2px solid currentColor;border-radius:6px;padding:2px;margin:0 auto 8px;position:relative}
-.cell::after{content:"";position:absolute;right:-6px;top:5px;width:3px;height:8px;background:currentColor;border-radius:0 2px 2px 0}
-.cell i{display:block;height:100%;background:currentColor;border-radius:2px}
+#q-bat button{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;min-height:56px}#q-bat b{font-size:17px;font-weight:800}#q-bat span{font-weight:500;color:var(--sub);text-align:right}#q-bat [aria-pressed=true] span{color:#cbd4e4}
 #q-need button{display:flex;align-items:center;gap:10px;padding:10px 12px;text-align:left;min-height:58px}
 #q-need button[aria-pressed=true]{background:var(--k)}
 #q-need button[aria-pressed=true] .ic{background:#ffffff2e}
@@ -54,6 +51,21 @@ legend small{font-weight:500;font-size:14px;color:var(--sub);margin-left:5px}
 .tx{width:100%;height:44px;border:0;background:none;color:var(--sub);font-size:15px;font-weight:600}
 select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235b6474' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.500l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;font-size:16px;text-overflow:ellipsis}
 #from0{width:100%;height:52px;border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);background-color:var(--soft);padding:0 34px 0 14px;font-weight:600}
+/* 시작 화면 */
+body:has(#start:not([hidden])) nav{display:none}
+#start{height:100%;overflow-y:auto;background:var(--navy)}
+#gate{position:relative;height:max(330px,calc(100dvh - 392px));color:#fff;overflow:hidden}
+#gate canvas{position:absolute;inset:0;width:100%;height:100%}
+.gt{position:absolute;inset:0;padding:22px 24px 40px;max-width:560px;margin:auto;display:flex;flex-direction:column;justify-content:space-between}
+h1{font-size:clamp(34px,10.200vw,46px);line-height:1.12;letter-spacing:-.045em;font-weight:800;margin:0}
+#gsub{margin:10px 0 0;font-size:16px;color:#dbe3f1;font-weight:600}
+#login{background:#fff;border-radius:22px 22px 0 0;margin:-18px auto 0;position:relative;padding:22px 20px 24px;max-width:560px;min-height:410px}
+.fl{font-size:15px;font-weight:800;margin:0 0 7px;display:block}.fl small{font-weight:500;font-size:14px;color:var(--sub);margin-left:4px}
+#nick{width:100%;height:50px;border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);background:var(--soft);font:inherit;font-weight:600;padding:0 14px;margin-bottom:16px}
+#nick::placeholder{color:#6a7282;font-weight:500}
+details{font-size:14px;margin:0 0 14px}summary{color:var(--sub);font-weight:600;min-height:40px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding-left:36px}
+.warn2{margin:0 0 16px;font-size:14px;font-weight:700;border:1.500px solid var(--navy);border-radius:12px;padding:10px 14px;line-height:1.45}
+@media(max-height:700px){#gate{height:290px}h1{font-size:36px}}
 /* 지도 */
 #map{height:100%;position:relative;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
 #stage{position:relative;overflow:hidden;background:#e9edf2;touch-action:none;margin-bottom:-18px}
@@ -122,8 +134,9 @@ dt{color:var(--sub)}dd{margin:0;font-weight:600}
 #deal h2{font-size:14px;letter-spacing:0;margin:0 0 4px;color:#a84f05}#deal p{margin:4px 0 0;color:var(--sub);font-size:14px}
 #deal b{font-size:17px;line-height:1.35;display:block}
 /* QR, 리포트 */
-#main-qr{display:grid;grid-template-columns:minmax(0,170px) 1fr;gap:20px;align-items:center;margin:0 0 8px}
-#main-qr svg,#qrs svg{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.two{display:grid;gap:12px}.two>div{border-top:2px solid var(--navy);padding:14px 0 8px}.two strong{font-size:17px}.two p{margin:4px 0 12px;color:var(--sub);font-size:15px}@media(min-width:700px){.two{grid-template-columns:1fr 1fr;gap:28px}}
+#main-qr,#iq{display:grid;grid-template-columns:minmax(0,170px) 1fr;gap:20px;align-items:center;margin:0 0 8px}
+#main-qr svg,#iq svg,#qrs svg{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
 #main-qr strong{font-size:19px;display:block;margin-bottom:4px;line-height:1.3}
 #qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:24px 16px}
 #qrs strong{display:block;margin:9px 0 7px;font-size:16px}#qrs .b{width:100%}
@@ -145,7 +158,7 @@ dt{color:var(--sub)}dd{margin:0;font-weight:600}
 .pr .br{padding:5px 0;font-size:14px}.br.hi{font-weight:800}.br:not(.hi).dim i{opacity:.4}
 .kp.lt{margin:0 0 14px}.kp.lt div{border-color:var(--line);color:var(--sub)}.kp.lt b{color:var(--ink)}
 #l4 .br{grid-template-columns:minmax(0,9.5em) 1fr 3em}#l4 .br span:first-child{overflow-wrap:anywhere}
-#who{margin-top:24px}#bar #rad{flex:none;width:auto;height:50px;border:0;border-radius:12px;box-shadow:var(--sh);background-color:var(--navy);color:#fff;font-weight:700;padding:0 30px 0 14px;background-position:right 11px center}
+#bar #rad{flex:none;width:auto;height:50px;border:0;border-radius:12px;box-shadow:var(--sh);background-color:var(--navy);color:#fff;font-weight:700;padding:0 30px 0 14px;background-position:right 11px center}
 .wh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wh select{border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;background-color:var(--soft);font-weight:600;width:100%;min-width:0;padding:0 24px 0 11px;font-size:15px;height:48px;text-overflow:ellipsis;background-position:right 8px center}
 .ck{display:flex;gap:12px;align-items:flex-start;margin:18px 0 6px;min-height:44px;cursor:pointer}.ck input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--navy);flex:none}.ck b{display:block;font-size:15px}.ck small{display:block;font-size:14px;color:var(--sub);line-height:1.45}
 @media(min-width:700px){.pr{grid-template-columns:1.250fr 1fr;gap:28px}}
@@ -158,17 +171,24 @@ dt{color:var(--sub)}dd{margin:0;font-weight:600}
 </style></head><body>
 <nav aria-label="화면"><button id="n-state"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20.500c1-4 4-6 8-6s7 2 8 6"/></svg>내 상태</button><button id="n-map"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.300 7-11.500a7 7 0 0 0-14 0C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>지도</button><button id="n-qr"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500M20 14v2.500M14 20h2M20 20h-.5M17 17.500h.5"/></svg>거점 QR</button><button id="n-report"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/></svg>리포트</button></nav>
 <main>
+<section id="start" hidden><div id="gate"><canvas aria-hidden="true"></canvas><div class="gt"><p class="brand">IT:CODE <span id="gtag">대전 원도심 시범 운영</span></p>
+ <div><h1>내 체력에 맞는<br>원도심 지도</h1><p id="gsub"></p></div></div></div>
+ <form id="login"><p class="warn2" id="gw" hidden>화면 예시입니다. 중구청, 중구통과 협의 전이며 실제로 연결되지 않습니다.</p>
+ <div id="own"><label class="fl" for="nick">별명 <small>선택, 화면에만 표시</small></label><input id="nick" maxlength="10" autocomplete="off" placeholder="화면에서 부를 별명">
+ <p class="fl">방문객 정보 <small>선택</small></p><div class="wh"></div></div>
+ <div id="tong" hidden><p class="fl">중구통에서 가져올 정보 <small>예시</small></p><dl><dt>연령대</dt><dd>회원 정보</dd><dt>성별</dt><dd>회원 정보</dd><dt>거주 지역</dt><dd>구 단위까지만</dd><dt>방문 이유</dt><dd>이용자가 직접 선택</dd></dl></div>
+ <label class="ck"><input type="checkbox" id="rec"><span><b id="recl">이용 기록 활용에 동의합니다 (선택)</b><small id="recn"></small></span></label>
+ <details><summary>동의 내용 자세히 보기</summary><dl><dt>기록 항목</dt><dd>상태와 조건, 연령대, 방문 이유, 사는 곳, 출발점, 장소, 날짜와 시간대, 들어온 경로</dd><dt>쓰는 곳</dt><dd>원도심 공간진단리포트의 통계</dd><dt>기록 안 함</dt><dd>이름, 연락처, 별명, 정확한 위치</dd><dt>보관</dt><dd id="keep"></dd><dt>동의 거부</dt><dd>거부해도 모든 기능 이용 가능</dd></dl></details>
+ <button class="go" id="enter">시작하기</button></form></section>
 <section id="state" hidden><div id="scr">
  <div id="hero"><canvas aria-hidden="true"></canvas><div class="tx0"><p class="brand">IT:CODE <span>대전 원도심 시범 운영</span></p><div><h2>지금 나의 상태는 어떠신가요?</h2><p class="lead" id="pre" aria-live="polite"></p></div></div></div>
  <form id="form">
- <fieldset id="q-bat"><legend>나의 배터리</legend><div class="op o3"></div></fieldset>
+ <fieldset id="q-bat"><legend>더 돌아다닐 체력, 남으셨나요?</legend><div class="op"></div></fieldset>
  <fieldset id="q-need"><legend>지금 필요한 것 <small>여러 개 선택 가능</small></legend><div class="op o2"></div></fieldset>
  <fieldset id="q-min"><legend>남은 시간</legend><div class="op o4"></div></fieldset>
  <fieldset id="q-won"><legend>예산</legend><div class="op o3"></div></fieldset>
  <label class="lb" for="from0">출발점</label><select id="from0"></select>
- <fieldset id="who"><legend>방문객 정보 <small>선택 사항, 추천 결과와 무관</small></legend><div class="wh"></div></fieldset>
- <label class="ck"><input type="checkbox" id="rec" checked><span><b>이용 기록 남기기</b><small id="recn"></small></span></label>
- <button type="button" class="tx" id="skip">선택 없이 지도 보기</button>
+ <button type="button" class="tx" id="skip">선택 없이 지도 보기</button><button type="button" class="tx" id="back">시작 화면으로</button>
 </form></div><div class="end"><button class="go" id="go" form="form">맞는 장소 보기</button></div></section>
 <section id="map" hidden>
  <div id="stage"><canvas></canvas><div id="pins"></div>
@@ -182,7 +202,9 @@ dt{color:var(--sub)}dd{margin:0;font-weight:600}
   <ul id="list"></ul><p class="src">걷는 시간은 길을 따라 시속 4km로 계산한 값입니다. 신호 대기와 지하상가 통로는 반영하지 않았으며, 실제와 다를 수 있습니다.</p></div></div>
 </section>
 <section id="qr" class="page" hidden><div class="top"><div class="in"><h2>찍으면 바로 열리는 지도</h2><p class="lead">앱 설치 없이 휴대폰 카메라로 접속합니다.</p></div></div><div class="in">
- <div id="main-qr"><div></div><p class="lead" style="margin:0"><strong style="color:var(--ink)">지도 접속 QR</strong>첫 화면에서 내 상태를 고르면 맞는 장소가 나옵니다.</p></div>
+ <div id="main-qr"><div></div><p class="lead" style="margin:0"><strong style="color:var(--ink)">지도 접속 QR</strong>시작 화면에서 내 상태를 고르면 맞는 장소가 나옵니다.</p></div>
+ <h3>들어오는 경로 두 가지</h3><div class="two"><div><strong>1안. 인스타그램과 거점 QR</strong><p>인스타그램 게시물과 거점 안내물로 접속합니다. 이용자가 방문객 정보를 직접 고릅니다.</p><button class="b" data-a="insta">1안 화면 보기</button></div><div><strong>2안. 1안에 중구통 추가</strong><p>중구통 화면의 QR로도 접속합니다. 동의한 회원의 정보를 연계하는 방식이며, 협의 전 예시입니다.</p><button class="b" data-a="tong">2안 화면 보기</button></div></div>
+ <h3>인스타그램 게시용 QR</h3><div id="iq"><div></div><p class="lead" style="margin:0">같은 휴대폰에서는 화면 속 QR을 찍기 어려우므로, 프로필 링크에도 아래 주소를 함께 넣어야 합니다.<br><b id="iu" style="color:var(--ink);overflow-wrap:anywhere"></b></p></div>
  <h3>거점 안내 QR <span id="qn"></span>곳</h3><p class="lead">찍은 거점이 출발점으로 설정됩니다. 설치 협의 전인 후보 위치입니다.</p><div id="qrs"></div><p class="lead" id="qrn" style="margin-top:22px"></p></div></section>
 <section id="report" class="page" hidden><div class="top"><div class="in">
  <div class="sg" role="group" aria-label="리포트 종류"><button data-r="shop">상인용</button><button data-r="gu">구청용</button></div>
@@ -207,7 +229,7 @@ const ico=c=>`<svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1
 const xy=o=>[(o.x-G.x0)*G.kx,(G.y1-o.y)*G.ky];
 PLACES.forEach(p=>[p.X,p.Y]=xy(p));
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let st={at:'jungangno',pt:null,cats:[...CK],won:'',min:'',open:false,t:15,sel:null,view:'state',bat:'',on:false,wide:false};
+let st={at:'jungangno',pt:null,cats:[...CK],won:'',min:'',open:false,t:15,sel:null,view:'start',bat:'',on:false,wide:false};
 let note=()=>{},visit=mem.get('itcode.visit',{}),V={x:0,y:0,s:.2},picking=false,shown=[];
 
 // 운영 상태(한국 시각 기준)
@@ -246,8 +268,8 @@ function area(t){const n=reach();if(n.area[t])return n.area[t];const p=new Path2
  for(let i=0;i<NE.length;i+=2)for(const[u,v]of[[NE[i],NE[i+1]],[NE[i+1],NE[i]]])if(D[u]<L&&!(same(s,{a:NE[i],b:NE[i+1]}))){const x=NX[2*u],y=NX[2*u+1],X=NX[2*v],Y=NX[2*v+1],f=Math.min(1,(L-D[u])/(Math.hypot(X-x,Y-y)||1));seg(x,y,x+(X-x)*f,y+(Y-y)*f)}
  return n.area[t]={p,R,box:[x0-50,y0-50,x1+50,y1+50]}}
 function way(p){const{D,P,s}=reach(),q=p.s,a=[[p.X,p.Y],[q.X,q.Y]];if(!same(s,q))for(let u=D[q.a]+q.l<D[q.b]+q.k?q.a:q.b;u>=0;u=P[u])a.push([NX[2*u],NX[2*u+1]]);a.push([s.X,s.Y],here());return a}
-// 상태 선택: 배터리는 반경과 표시 순서를, 나머지는 분류와 조건을 정함
-const BAT={low:['거의 없음',20,'쉴 곳 먼저'],mid:['절반 정도',55,'가까운 순'],high:['충분함',100,'볼거리 먼저']};
+// 상태 선택: 남은 체력은 반경과 표시 순서를, 나머지는 분류와 조건을 정함
+const BAT={high:['있음','있어요','볼거리 먼저','한 바퀴 더 돌 수 있습니다'],mid:['적당히 있음','적당히 있어요','가까운 순','가까운 곳이면 좋습니다'],low:['없음','없어요','쉴 곳 먼저','일단 앉고 싶습니다']};
 const NEED={rest:'앉아서 쉬기',free:'무료로 즐기기',art:'전시와 공연',shop:'가게 둘러보기'},MIN={30:'30분',60:'1시간',120:'2시간','':'상관없음'},WON={0:'무료',10000:'1만 원 이하','':'상관없음'};
 const lead={low:['rest'],high:['free','art']};
 const near=()=>{return PLACES.map(p=>({p,m:dist(p)})).filter(o=>walk(o.m)<=st.t).sort((a,b)=>rank(a.p)-rank(b.p)||a.m-b.m)};
@@ -264,7 +286,7 @@ function calc(){
  shown=pool.filter(({p})=>p.c.some(c=>st.cats.includes(c)));
  $('cats').innerHTML=CK.map(c=>`<button data-c="${c}" style="--k:${K[c]}" aria-pressed="${st.cats.includes(c)}">${CATS[c].n}<b>${pool.filter(o=>o.p.c.includes(c)).length}</b></button>`).join('');
  $('sum').textContent=shown.length?`걸어서 ${st.t}분 안 ${shown.length}곳, ${st.on&&st.bat?BAT[st.bat][2]:'가까운 순'}`:'조건에 맞는 곳이 없습니다. 걷는 시간이나 조건을 넓혀 주십시오.';
- $('me').hidden=!st.on;$('me').firstElementChild.textContent='내 상태: '+([st.bat&&'배터리 '+BAT[st.bat][0],st.cats.length<4&&st.cats.map(c=>CATS[c].n).join(', '),st.min&&MIN[st.min],st.won!==''&&WON[st.won]].filter(Boolean).join(', ')||'조건 없음');
+ $('me').hidden=!st.on;$('me').firstElementChild.textContent='내 상태: '+([st.bat&&'체력 '+BAT[st.bat][0],st.cats.length<4&&st.cats.map(c=>CATS[c].n).join(', '),st.min&&MIN[st.min],st.won!==''&&WON[st.won]].filter(Boolean).join(', ')||'조건 없음');
  $('hid').textContent=(st.on&&st.wide&&shown.length?`걸어서 ${st.wide}분 안에 맞는 곳이 없어 ${st.t}분으로 넓혔습니다. `:'')+(unknown?`가격이나 운영 시간을 확인하지 못한 ${unknown}곳은 제외했습니다.`:'');
 }
 const cat=p=>p.c.find(c=>st.cats.includes(c))||p.c[0];
@@ -326,13 +348,30 @@ function pick(id,scroll){st.sel=st.sel==id&&!scroll?null:id;if(st.sel){const p=P
 const AO=[['역에서 출발',1],['거점에서 출발',0]].map(([n,k])=>`<optgroup label="${n}">${ANCHORS.filter(a=>!!a.st==!!k).map(a=>`<option value="${a.id}">${a.n}</option>`).join('')}</optgroup>`).join('');
 $('from').innerHTML=AO+'<option value="pick">지도에서 직접 선택</option><option value="pt" hidden>선택한 위치</option>';
 const OPT={bat:Object.keys(BAT),need:CK,min:['30','60','120',''],won:['0','10000','']};let pk={bat:'',need:[],min:'',won:''};
-function form(){for(const q in OPT)$('q-'+q).querySelector('.op').innerHTML=OPT[q].map(v=>{const on=q=='need'?pk.need.includes(v):pk[q]===v;return`<button type="button" id="o-${q}-${v||'any'}" data-q="${q}" data-o="${v}" aria-pressed="${on}"${q=='need'?` style="--k:${K[v]}"`:''}>${q=='need'?`<span class="ic" style="--k:${K[v]}">${ico(v)}</span>`:''}${q=='bat'?`<span class="cell"><i style="width:${BAT[v][1]}%"></i></span>${BAT[v][0]}`:q=='need'?NEED[v]:q=='min'?MIN[v]:WON[v]}</button>`}).join('');$('from0').value=st.pt?'pt':st.at;hero()}
+function form(){for(const q in OPT)$('q-'+q).querySelector('.op').innerHTML=OPT[q].map(v=>{const on=q=='need'?pk.need.includes(v):pk[q]===v;return`<button type="button" id="o-${q}-${v||'any'}" data-q="${q}" data-o="${v}" aria-pressed="${on}"${q=='need'?` style="--k:${K[v]}"`:''}>${q=='need'?`<span class="ic" style="--k:${K[v]}">${ico(v)}</span>`:''}${q=='bat'?`<b>${BAT[v][1]}</b><span>${BAT[v][3]}</span>`:q=='need'?NEED[v]:q=='min'?MIN[v]:WON[v]}</button>`}).join('');$('from0').value=st.pt?'pt':st.at;hero()}
 $('from0').innerHTML=AO+'<option value="pt" hidden>선택한 위치</option>';
 $('from0').onchange=e=>{st.at=e.target.value;st.pt=null;hero()};
 // 방문객 정보: 고른 사람만 기록에 붙이고, 휴대폰에는 저장하지 않음
 const WHO={age:['연령대',['10대 이하','20대','30대','40대','50대','60대 이상']],why:['방문 이유',['식사와 카페','쇼핑','전시와 공연','산책과 관광','약속과 모임','업무와 학업','기타']],home:['사는 곳',['대전','대전 외 지역']]},who={};
 document.querySelector('.wh').innerHTML=Object.entries(WHO).map(([k,[n,o]])=>`<select id="w-${k}" data-w="${k}" aria-label="${n}"><option value="">${n}</option>${o.map(v=>`<option>${v}</option>`).join('')}</select>`).join('');
 document.querySelector('.wh').onchange=e=>who[e.target.dataset.w]=e.target.value;
+// 시작 화면: 들어온 경로(인스타그램, 거점 QR, 중구통 예시)를 구분하고, 걸어서 15분 안에 닿는 길을 표시
+const RN='이름과 연락처는 받지 않습니다. 동의하지 않아도 이용할 수 있습니다.';let via='직접 접속';const gc=document.querySelector('#gate canvas'),gx=gc.getContext('2d');
+function gate(){const w=gc.clientWidth,h=gc.clientHeight;if(!w)return;const t=via=='중구통';
+ $('gw').hidden=$('tong').hidden=!t;$('own').hidden=t;$('recl').textContent=t?'중구통 정보 활용에 동의합니다 (예시)':'이용 기록 활용에 동의합니다 (선택)';
+ if(gate.v!=via){gate.v=via;$('rec').checked=!t&&mem.get('itcode.ok',false);$('recn').textContent=t?'시연용 버튼이며, 어떤 정보도 저장하거나 보내지 않습니다.':RN;document.querySelector('#login details').hidden=t}
+ $('gtag').textContent=t?'중구통 연계 화면 예시':'대전 원도심 시범 운영';
+ const at=ANCHORS.find(a=>a.id==st.at).n,M=PLACES.map(p=>[p,dist(p)/67]);$('gsub').textContent=`${at}에서 걸어서 15분 안, ${M.filter(m=>Math.ceil(m[1])<=15).length}곳`;
+ const d=devicePixelRatio||1,[x0,y0,x1,y1]=area(15).box,s=Math.max(w/(x1-x0),h/(y1-y0))*.92,[a,b]=here(),ox=w/2+(a-(x0+x1)/2)*s,oy=h*.36+(b-(y0+y1)/2)*s;gc.width=w*d;gc.height=h*d;
+ const g=gx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0f1c33d0');g.addColorStop(.16,'#0f1c3310');g.addColorStop(.36,'#0f1c3330');g.addColorStop(.56,'#0f1c33cc');g.addColorStop(1,'#0f1c33fa');
+ const base=document.createElement('canvas');base.width=gc.width;base.height=gc.height;const c=base.getContext('2d'),T=q=>q.setTransform(d*s,0,0,d*s,d*(ox-a*s),d*(oy-b*s));
+ c.fillStyle='#0f1c33';c.fillRect(0,0,base.width,base.height);T(c);c.lineCap='round';c.strokeStyle='#1d3f6e';c.lineWidth=8;c.stroke(wl);c.fillStyle='#1d3f6e';c.fill(wa,'evenodd');for(const k of[4,5,3,2,1])if(rd[k]){c.strokeStyle=k<4?'#31466f':'#22365b';c.lineWidth=k<4?RW[k]:4;c.stroke(rd[k])}
+ const ar=area(15);gx.setTransform(1,0,0,1,0,0);gx.drawImage(base,0,0);T(gx);gx.lineCap=gx.lineJoin='round';gx.strokeStyle='#7ea2f5';gx.lineWidth=60+3/s;gx.stroke(ar.p);gx.strokeStyle='#20407f';gx.lineWidth=60;gx.stroke(ar.p);gx.strokeStyle='#8fb0ff';gx.lineWidth=2.500/s;gx.stroke(ar.p);
+   gx.setTransform(d,0,0,d,0,0);for(const[p,k]of M)if(Math.ceil(k)<=15){gx.beginPath();gx.arc(ox+(p.X-a)*s,oy+(p.Y-b)*s,6,0,7);gx.fillStyle={rest:'#1fbf9c',free:'#6d9bff',art:'#e27bcd',shop:'#ff9440'}[p.c[0]];gx.fill();gx.lineWidth=2;gx.strokeStyle='#fff';gx.stroke()}
+   gx.beginPath();gx.arc(ox,oy,8,0,7);gx.fillStyle='#fff';gx.fill();gx.fillStyle=g;gx.fillRect(0,0,w,h);}
+new ResizeObserver(()=>gate()).observe(gc);
+$('login').onsubmit=e=>{e.preventDefault();const n=$('nick').value.trim();document.querySelector('#hero h2').textContent=n&&via!='중구통'?`${n} 님, 지금 상태는 어떠신가요?`:'지금 나의 상태는 어떠신가요?';go('state')};
+$('back').onclick=()=>go('start');
 // 첫 화면: 고른 조건에 맞는 장소를 실제 지도 위에 미리 표시
 const hc=document.querySelector('#hero canvas'),hx=hc.getContext('2d');
 const want=o=>({...o,on:true,bat:pk.bat,cats:pk.need.length?[...pk.need]:[...CK],min:pk.min,won:pk.won,open:false,sel:null,wide:false,t:{low:5,mid:10}[pk.bat]||15});
@@ -350,7 +389,7 @@ function hero(){const w=hc.clientWidth,h=hc.clientHeight;if(!w)return;const keep
 const ho=new ResizeObserver(()=>hero());ho.observe(hc);
 $('state').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const{q,o}=b.dataset;if(q=='need')pk.need=pk.need.includes(o)?pk.need.filter(c=>c!=o):CK.filter(c=>c==o||pk.need.includes(c));else pk[q]=pk[q]===o&&q=='bat'?'':o;form();$(b.id).focus()};
 const sync=()=>{$('won').value=st.won;$('min').value=st.min;$('open').setAttribute('aria-pressed',st.open)};
-document.forms[0].onsubmit=e=>{e.preventDefault();Object.assign(st,want(st));st.wide=widen();note('상태 선택','',shown.length);sync();$('body').scrollTop=0;go('map');render(1)};
+$('form').onsubmit=e=>{e.preventDefault();Object.assign(st,want(st));st.wide=widen();note('상태 선택','',shown.length);sync();$('body').scrollTop=0;go('map');render(1)};
 $('skip').onclick=()=>{Object.assign(st,{on:false,bat:'',cats:[...CK],min:'',won:'',wide:false,t:15});sync();go('map');render(1)};
 $('again').onclick=()=>go('state');
 $('from').onchange=e=>{const v=e.target.value;if(v=='pick'){picking=true;say('지도에서 출발점으로 삼을 곳을 눌러 주십시오.');return}picking=false;say('');st.at=v;st.pt=null;render(1)};
@@ -379,7 +418,7 @@ const ro=new ResizeObserver(()=>{const w=sg.clientWidth,h=sg.clientHeight;if(!w)
 
 // 리포트 예시(가상 수치): 발견한 점과 구청이 할 일을 한 쌍으로 구성
 const PAIR=[
- {f:'배터리가 거의 없다는 선택은 성심당 앞에서 가장 많았습니다',k:'배터리 거의 없음을 고른 168건의 거점',u:'건',m:71,hi:[0],d:[['성심당 앞',71],['중앙로역',38],['스카이로드',29],['우리들공원',18],['옛 충남도청',12]],t:['의자와 쉼터 설치 위치 검토','주변 무료 공간의 개방 시간 협의']},
+ {f:'체력이 없다는 선택은 성심당 앞에서 가장 많았습니다',k:'체력 없음을 고른 168건의 거점',u:'건',m:71,hi:[0],d:[['성심당 앞',71],['중앙로역',38],['스카이로드',29],['우리들공원',18],['옛 충남도청',12]],t:['의자와 쉼터 설치 위치 검토','주변 무료 공간의 개방 시간 협의']},
  {f:'예술 공간은 많이 찾아보지만 방문은 적었습니다',k:'장소 조회 대비 방문 인증 비율',u:'%',m:32,hi:[2],d:[['쉴 곳',12,'42 / 340'],['무료 놀거리',12,'36 / 310'],['예술과 문화',7,'24 / 330'],['가게와 혜택',32,'84 / 260']],t:['골목 입구 안내판 설치','보행로와 야간 조명 점검']},
  {f:'오전과 저녁에는 방문이 적었습니다',k:'시간대별 방문 인증 186건',u:'건',m:58,hi:[0,4],d:[['10~12시',22],['12~14시',41],['14~16시',58],['16~18시',43],['18~20시',22]],t:['행사 시간을 오전과 저녁으로 분산','가게 혜택 운영 시간 조정 안내']},
  {f:'혜택을 본 사람 가운데 28%가 실제로 사용했습니다',k:'가게와 혜택 조회 260건과 사용 72건',u:'건',m:260,hi:[1],d:[['조회',260],['사용',72]],t:['상권 지원사업의 효과 확인 자료로 활용','사용이 많은 혜택을 다음 해 계획에 반영']},
@@ -389,7 +428,7 @@ const bars=(d,m,u,hi)=>d.map(([n,v,x],i)=>`<div class="br dim${hi?.includes(i)?'
 // 상인용 예시(가상의 가게 A, 모든 수치는 가상)
 const SHOP=[
  {f:'14~16시에 찾아보는 손님이 가장 많았습니다',k:'시간대별 조회 64건',u:'건',m:22,hi:[2],d:[['10~12시',7],['12~14시',14],['14~16시',22],['16~18시',13],['18~20시',8]],t:['14~16시에 맞춰 혜택 게시']},
- {f:'조회한 손님의 45%는 배터리가 거의 없었습니다',k:'조회 64건의 배터리 상태',u:'건',m:29,hi:[0],d:[['거의 없음',29],['절반 정도',22],['충분함',13]],t:['앉아 쉴 수 있는 자리 안내','좌석 사진을 먼저 표시']},
+ {f:'조회한 손님의 45%는 체력이 없다고 답했습니다',k:'조회 64건의 남은 체력',u:'건',m:29,hi:[0],d:[['없음',29],['적당히 있음',22],['있음',13]],t:['앉아 쉴 수 있는 자리 안내','좌석 사진을 먼저 표시']},
  {f:'조회 64건 가운데 43건은 방문 인증이 없었습니다',k:'조회, 방문 인증, 혜택 사용',u:'건',m:64,hi:[1],d:[['조회',64],['방문 인증',21,'33%'],['혜택 사용',18,'28%']],t:['골목 입구 안내 점검','영업 시간 표시 점검']},
  {f:'방문 이유는 식사와 카페가 가장 많았습니다',k:'방문 이유를 답한 38건',u:'건',m:17,hi:[0],d:[['식사와 카페',17],['산책과 관광',10],['약속과 모임',6],['그 밖의 이유',5]],t:['대표 메뉴와 가격을 먼저 표시']}
 ];
@@ -404,11 +443,12 @@ document.querySelector('.sg').onclick=e=>{const k=e.target.dataset.r;if(k)paper(
 // 이용 기록: 이름, 연락처, 좌표, 이용자 번호는 만들지도 보내지도 않음
 const EP=/^https:\/\//.test(window.ITCODE_CONFIG?.endpoint||'')||/^http:\/\/localhost/.test(window.ITCODE_CONFIG?.endpoint||'')?ITCODE_CONFIG.endpoint:'';
 let log=mem.get('itcode.log',[]),wait=mem.get('itcode.wait',[]),sending=false;
-$('rec').checked=mem.get('itcode.rec',true);$('who').hidden=!$('rec').checked;
-$('recn').textContent='선택한 상태와 조건, 방문객 정보, 출발점, 장소, 날짜와 시간대만 통계용으로 기록합니다. 이름, 연락처, 정확한 위치는 기록하지 않습니다.'+(EP?'':' 지금은 이 휴대폰에만 저장됩니다.');
-$('rec').onchange=e=>{mem.set('itcode.rec',e.target.checked);$('who').hidden=!e.target.checked;if(!e.target.checked){wait=[];mem.set('itcode.wait',wait)}};
-note=(kind,place,count)=>{if(!$('rec').checked)return;const d=new Date(Date.now()+324e5),S=st.on?st:{};
- const v={id:Math.random().toString(36).slice(2,12),kind,day:d.toISOString().slice(0,10),week:'일월화수목금토'[d.getUTCDay()],hour:d.getUTCHours(),bat:S.bat?BAT[S.bat][0]:'',need:S.on&&S.cats.length<4?S.cats.map(c=>NEED[c]).join(', '):'',min:S.min?MIN[S.min]:'',won:S.won?WON[S.won]:'',at:st.pt?'직접 선택':ANCHORS.find(a=>a.id==st.at).n,place:place||'',count,age:who.age||'',why:who.why||'',home:who.home||''};
+$('rec').checked=mem.get('itcode.ok',false);
+
+$('keep').textContent=EP?'시범 운영 동안 IT:CODE 구글 시트에 보관':'현재는 이 휴대폰에만 저장, 리포트 화면에서 삭제 가능';
+$('rec').onchange=e=>{if(via=='중구통')return;mem.set('itcode.ok',e.target.checked);if(!e.target.checked){wait=[];mem.set('itcode.wait',wait)}};
+note=(kind,place,count)=>{if(!$('rec').checked||via=='중구통')return;const d=new Date(Date.now()+324e5),S=st.on?st:{};
+ const v={id:Math.random().toString(36).slice(2,12),kind,day:d.toISOString().slice(0,10),week:'일월화수목금토'[d.getUTCDay()],hour:d.getUTCHours(),bat:S.bat?BAT[S.bat][0]:'',need:S.on&&S.cats.length<4?S.cats.map(c=>NEED[c]).join(', '):'',min:S.min?MIN[S.min]:'',won:S.won?WON[S.won]:'',at:st.pt?'직접 선택':ANCHORS.find(a=>a.id==st.at).n,place:place||'',count,age:who.age||'',why:who.why||'',home:who.home||'',via};
  log=[...log,v].slice(-500);mem.set('itcode.log',log);if(EP){wait=[...wait,v].slice(-200);mem.set('itcode.wait',wait);send()}};
 async function send(){if(!EP||sending||!wait.length)return;sending=true;const part=wait.slice(0,40);let ok=false;
  try{const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({events:part}),keepalive:true});ok=(await r.json()).ok===true}catch{}
@@ -419,7 +459,7 @@ const num=v=>Number.isFinite(+v)?Math.max(0,+v):0;
 function live(r,all){$('lsrc').textContent=all?'구글 시트에 모인 전체 이용 기록입니다.':EP?'이 휴대폰의 기록입니다. 전체 기록을 불러오지 못했습니다.':'지금은 이 휴대폰의 기록만 표시합니다. 기록 저장소를 연결하면 전체 이용자의 합계가 표시됩니다.';
  $('l0').textContent=num(r.select);$('l1').textContent=num(r.view);$('l2').textContent=num(r.visit);$('l3').textContent=`맞는 장소가 없던 선택 ${num(r.none)}건`;
  const d=Object.values(BAT).map(([n])=>[n,num(r.bat?.[n])]),m=Math.max(1,...d.map(x=>x[1])),q=Object.entries(r.place||{}).map(([n,v])=>[n,num(v)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,5);
- $('l4').innerHTML=num(r.select)||q.length?'<p class="key">선택한 배터리 상태</p>'+bars(d,m,'건')+(q.length?'<p class="key" style="margin-top:14px">방문 인증이 많은 장소</p>'+bars(q,q[0][1],'건'):''):'';
+ $('l4').innerHTML=num(r.select)||q.length?'<p class="key">남은 체력</p>'+bars(d,m,'건')+(q.length?'<p class="key" style="margin-top:14px">방문 인증이 많은 장소</p>'+bars(q,q[0][1],'건'):''):'';
  for(const k in WHO){const o=WHO[k][1].map(n=>[n,num(r[k]?.[n])]).filter(x=>x[1]);if(o.length)$('l4').innerHTML+=`<p class="key" style="margin-top:14px">${WHO[k][0]}${all?'(5건 미만은 표시하지 않음)':''}</p>`+bars(o,Math.max(...o.map(x=>x[1])),'건')}}
 async function rep(){live(sumUp(log));if(EP)try{const r=await(await fetch(EP)).json();if(r.ok)live(r.report,1)}catch{}}
 if(EP)$('wipe').insertAdjacentHTML('afterend','<p class="key">이미 구글 시트에 전송된 기록은 개인을 구분하는 정보가 없어 따로 지울 수 없습니다.</p>');
@@ -432,11 +472,13 @@ $('qn').textContent=ANCHORS.length;
 const own=/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)?location.href.split('#')[0]:HOME;
 const code=t=>{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:16,scalable:true})};$('main-qr').firstElementChild.innerHTML=code(own);
 $('qrs').innerHTML=ANCHORS.map(a=>{return`<div>${code(own+'#'+a.id)}<strong>${a.n}</strong><button class="b" data-a="${a.id}">열어 보기</button></div>`}).join('');
+$('iq').firstElementChild.innerHTML=code(own+'#insta');$('iu').textContent=own+'#insta';
+for(const b of document.querySelectorAll('.two .b'))b.onclick=()=>go(b.dataset.a);
 $('qrn').textContent='접속 주소: '+own;
 $('qrs').onclick=e=>{const a=e.target.dataset.a;if(a)go(a)};
 
-function show(v){st.view=v;for(const i of['state','map','qr','report']){$(i).hidden=i!=v;$('n-'+i).setAttribute('aria-current',i==v)}if(v=='report')rep();if(v=='state')form();if(v=='map'&&!shown.length)render()}
-function route(){const h=location.hash.slice(1);if(ANCHORS.some(a=>a.id==h)){st.at=h;st.pt=null;say('');render(1);show('state')}else if(['shop','gu'].includes(h.slice(7))&&h.startsWith('report-')){paper(h.slice(7));show('report')}else if(['state','qr','report','map'].includes(h))show(h)}
+function show(v){st.view=v;for(const i of['start','state','map','qr','report']){$(i).hidden=i!=v;$('n-'+i)?.setAttribute('aria-current',i==v)}if(v=='start')gate();if(v=='report')rep();if(v=='state')form();if(v=='map'&&!shown.length)render()}
+function route(){const h=location.hash.slice(1);if(ANCHORS.some(a=>a.id==h)){st.at=h;st.pt=null;via='거점 QR';say('');render(1);show('start')}else if(h=='insta'||h=='tong'){via=h=='insta'?'인스타그램':'중구통';show('start')}else if(['shop','gu'].includes(h.slice(7))&&h.startsWith('report-')){paper(h.slice(7));show('report')}else if(['start','state','qr','report','map'].includes(h))show(h)}
 function go(h){if(location.hash=='#'+h)route();else location.hash=h}
 for(const i of['state','map','qr','report'])$('n-'+i).onclick=()=>go(i);
 addEventListener('hashchange',route);
